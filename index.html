@@ -25,7 +25,7 @@ h1{font-size:28px;margin:0 0 5px}h2{font-size:19px;margin:0}.muted,.small,.hint{
 .barline{height:9px;border-radius:9px;background:var(--p2);overflow:hidden;margin-top:5px}
 .barline span{display:block;height:100%;background:var(--g);border-radius:9px}
 </style></head><body><div class="app">
-<header class="top"><div><div class="brand">LIFT</div><div class="sub">YOUR TRAINING. YOUR PROGRESS.</div></div><div class="pill">VERSION 6</div></header>
+<header class="top"><div><div class="brand">LIFT</div><div class="sub">YOUR TRAINING. YOUR PROGRESS.</div></div><div class="pill">VERSION 7</div></header>
 <div class="tabs" id="tabs"><button class="active" data-page="today">Today</button><button data-page="plans">Programs</button><button data-page="library">Library</button><button data-page="history">History</button><button data-page="progress">Progress</button></div>
 <section id="today"><h1>Ready to train?</h1><div class="muted" id="activePlanLabel"></div>
 <div class="stats"><div class="stat"><b id="workoutsCount">0</b><span>WORKOUTS</span></div><div class="stat"><b id="setsCount">0</b><span>SETS LOGGED</span></div><div class="stat"><b id="weekCount">0</b><span>THIS WEEK</span></div></div>
@@ -79,7 +79,7 @@ $("activePlanLabel").textContent=plan.name+" · "+plan.days.length+" training da
 $("dayTabs").innerHTML=plan.days.map((d,i)=>`<button class="daybtn ${i===dayIndex?"active":""}" data-day="${i}">${d.name}</button>`).join("");
 $("dayTabs").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{dayIndex=+b.dataset.day;renderToday()});
 let d=plan.days[dayIndex];$("dayTitle").textContent=d.name;$("dayVolume").textContent=countSets(d)+" working sets";
-$("exerciseList").innerHTML=d.items.map(([n,c,r,rest,g])=>{let p=latest(n);return `<div class="exercise"><div class="row"><button class="exercise-title" data-detail="${encodeURIComponent(n)}">${n}</button><span class="small">${c} sets · ${r} reps</span></div><div class="small">${p?`Last: ${p.map(x=>x.weight+" × "+x.reps).join(" · ")}`:"No previous log"}</div><div class="hint">${g} · Rest ${fmt(restSettings[n]||rest)}</div></div>`}).join("");
+$("exerciseList").innerHTML=d.items.map(([n,c,r,rest,g])=>{let p=latest(n);return `<div class="exercise"><div class="row"><button class="exercise-title" data-detail="${encodeURIComponent(n)}">${n}</button><span class="small">${c} sets · ${r} reps</span></div><div class="small">${p?`Last: ${p.map(x=>x.weight+" × "+x.reps).join(" · ")}`:"No previous log"}</div><div class="hint">${g} · Rest ${fmt(restSettings[n]||rest)}</div></div>`}).join("");bindExerciseDetails($("exerciseList"));
 $("workoutsCount").textContent=state.sessions.length;$("setsCount").textContent=state.sessions.reduce((a,s)=>a+s.totalSets,0);let monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7));monday.setHours(0,0,0,0);$("weekCount").textContent=state.sessions.filter(s=>new Date(s.date)>=monday).length;$("resumeCard").classList.toggle("hidden",!state.draft);
 }
 function startWorkout(){let d=plan.days[dayIndex],ex={},meta={};d.items.forEach(([n,c,r,rest,g])=>{let p=latest(n),up=p&&p.length===c&&p.every(x=>x.reps>=8),w=p?.[0]?.weight??"";ex[n]=Array.from({length:c},(_,i)=>({weight:w===""?"":(up?+w+5:w),reps:p?.[i]?.reps??"",done:false}));meta[n]={sets:c,reps:r,rest,muscle:g}});state.draft={planId:plan.id,planName:plan.name,day:dayIndex,dayName:d.name,date:new Date().toISOString(),exercises:ex,meta};save();show("workout");renderWorkout()}
