@@ -16,7 +16,7 @@ h1{font-size:28px;margin:0 0 5px}h2{font-size:19px;margin:0}.muted,.small,.hint{
 
 .exercise-title{background:none;border:0;color:var(--t);font:inherit;font-weight:700;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:#565b4d;text-underline-offset:3px}
 .detail-hero{background:linear-gradient(145deg,#22271d,#11130f);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;margin:12px 0}
-.detail-figure{height:120px;display:flex;align-items:center;justify-content:center;font-size:64px}
+.detail-figure{width:100%;min-height:150px;height:auto;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;border-radius:10px}
 .detail-tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}
 .detail-tabs button{background:var(--p);border:1px solid var(--line);color:var(--m);border-radius:9px;padding:9px 12px;white-space:nowrap}
 .detail-tabs button.active{background:var(--g2);color:var(--g)}
@@ -25,11 +25,11 @@ h1{font-size:28px;margin:0 0 5px}h2{font-size:19px;margin:0}.muted,.small,.hint{
 .barline{height:9px;border-radius:9px;background:var(--p2);overflow:hidden;margin-top:5px}
 .barline span{display:block;height:100%;background:var(--g);border-radius:9px}
 
-.demo-animation{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#f1f1f1;margin:0 auto 12px}
+.demo-animation{display:block;width:100%;height:auto;max-height:220px;aspect-ratio:16/9;object-fit:contain;object-position:center;border-radius:10px;background:#151713;margin:0 auto}
 .demo-fallback{font-size:54px;line-height:1.5;padding:20px}
 .demo-caption{font-size:.85rem;color:var(--m);margin-top:6px}
 </style></head><body><div class="app">
-<header class="top"><div><div class="brand">LIFT</div><div class="sub">YOUR TRAINING. YOUR PROGRESS.</div></div><div class="pill">VERSION 8</div></header>
+<header class="top"><div><div class="brand">LIFT</div><div class="sub">YOUR TRAINING. YOUR PROGRESS.</div></div><div class="pill">VERSION 9</div></header>
 <div class="tabs" id="tabs"><button class="active" data-page="today">Today</button><button data-page="plans">Programs</button><button data-page="library">Library</button><button data-page="history">History</button><button data-page="progress">Progress</button></div>
 <section id="today"><h1>Ready to train?</h1><div class="muted" id="activePlanLabel"></div>
 <div class="stats"><div class="stat"><b id="workoutsCount">0</b><span>WORKOUTS</span></div><div class="stat"><b id="setsCount">0</b><span>SETS LOGGED</span></div><div class="stat"><b id="weekCount">0</b><span>THIS WEEK</span></div></div>
@@ -139,9 +139,8 @@ function openExercise(name){
  detailExercise=name;
  $("detailName").textContent=name;
  $("detailMuscle").textContent="Target area: "+(muscleOf[name]||"General");
- const hasDemo=name==="Leg Press";
- $("detailFigure").innerHTML=hasDemo?'<img class="demo-animation" src="./leg-press-demo.gif" alt="Animated leg press demonstration">':'<span class="demo-fallback">🏋️</span>';
- $("detailDemoNote").textContent=hasDemo?"Animated leg press demonstration. Use the written cues below and adjust the machine to your body.":"An exercise-specific animation is not available yet. A written guide is provided below.";
+ $("detailFigure").innerHTML='<div class="demo-fallback">DEMO<br><span class="small">Exercise demonstration</span></div>';
+ $("detailDemoNote").textContent="A verified exercise demonstration will appear here when a suitable licensed source is available.";
  $("exerciseModal").classList.remove("hidden");
  renderExerciseDetail("guide");
 }
