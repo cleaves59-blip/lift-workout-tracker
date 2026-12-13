@@ -1,5 +1,5 @@
-const CACHE = 'lift-v7';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'lift-v8';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './leg-press-demo.gif'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
